@@ -1,0 +1,31 @@
+{
+  "metadata": {
+    "networkName": "Team Communication Network",
+    "description": "Visualizing communication between departments, tools, and databases"
+  },
+  "nodes": [
+    { "id": "n1", "type": "Department", "label": "HR" },
+    { "id": "n2", "type": "Department", "label": "Engineering" },
+    { "id": "n3", "type": "Tool", "label": "Slack" },
+    { "id": "n4", "type": "Tool", "label": "GitHub" },
+    { "id": "n5", "type": "Database", "label": "Employee DB" }
+  ],
+  "relations": [
+    { "source": "n1", "target": "n3", "relationType": "one-to-one", "label": "uses" },
+    { "source": "n2", "target": "n3", "relationType": "many-to-one", "label": "uses" },
+    { "source": "n2", "target": "n4", "relationType": "one-to-many", "label": "integrates" },
+    { "source": "n3", "target": "n5", "relationType": "one-to-one", "label": "syncs with" }
+  ],
+  "styles": {
+    "node": {
+      "Department": { "color": "#1abc9c" },
+      "Tool": { "color": "#3498db" },
+      "Database": { "color": "#9b59b6" }
+    },
+    "relation": {
+      "one-to-one": { "color": "#2ecc71" },
+      "one-to-many": { "color": "#f1c40f" },
+      "many-to-one": { "color": "#e74c3c" }
+    }
+  }
+}

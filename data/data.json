@@ -1,0 +1,108 @@
+{
+  "metadata": {
+    "generatedAt": "2025-11-05T10:00:00Z",
+    "networkName": "Organization Data Flow",
+    "description": "Data showing relationships between departments, servers, and databases"
+  },
+  "nodes": [
+    {
+      "id": "n1",
+      "type": "Department",
+      "label": "HR",
+      "attributes": {
+        "head": "Amit Singh",
+        "employees": 12,
+        "region": "India"
+      }
+    },
+    {
+      "id": "n2",
+      "type": "Department",
+      "label": "Engineering",
+      "attributes": {
+        "head": "Priya Patel",
+        "employees": 45,
+        "region": "India"
+      }
+    },
+    {
+      "id": "n3",
+      "type": "Server",
+      "label": "Server A",
+      "attributes": {
+        "ip": "192.168.1.22",
+        "status": "active"
+      }
+    },
+    {
+      "id": "n4",
+      "type": "Database",
+      "label": "Employee DB",
+      "attributes": {
+        "engine": "PostgreSQL",
+        "version": "14.2"
+      }
+    },
+    {
+      "id": "n5",
+      "type": "ClientApp",
+      "label": "Payroll App",
+      "attributes": {
+        "users": 230,
+        "framework": "React"
+      }
+    }
+  ],
+  "relations": [
+    {
+      "id": "r1",
+      "source": "n1",
+      "target": "n3",
+      "relationType": "one-to-one",
+      "label": "Department Server"
+    },
+    {
+      "id": "r2",
+      "source": "n2",
+      "target": "n3",
+      "relationType": "many-to-one",
+      "label": "Department to Server"
+    },
+    {
+      "id": "r3",
+      "source": "n3",
+      "target": "n4",
+      "relationType": "one-to-one",
+      "label": "Server to Database"
+    },
+    {
+      "id": "r4",
+      "source": "n4",
+      "target": "n5",
+      "relationType": "one-to-many",
+      "label": "Database to Apps"
+    },
+    {
+      "id": "r5",
+      "source": "n2",
+      "target": "n5",
+      "relationType": "many-to-many",
+      "label": "Engineering uses Payroll"
+    }
+  ],
+  "styles": {
+    "node": {
+      "Department": { "color": "#1abc9c" },
+      "Server": { "color": "#3498db" },
+      "Database": { "color": "#9b59b6" },
+      "ClientApp": { "color": "#e67e22" }
+    },
+    "relation": {
+      "default": { "color": "#555", "width": 2 },
+      "one-to-one": { "color": "#2ecc71", "dasharray": "2,0" },
+      "one-to-many": { "color": "#f1c40f", "dasharray": "6,3" },
+      "many-to-one": { "color": "#e74c3c", "dasharray": "4,2" },
+      "many-to-many": { "color": "#9b59b6", "dasharray": "1,1" }
+    }
+  }
+}
